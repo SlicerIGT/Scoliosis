@@ -1328,7 +1328,7 @@ class Slicelet(object):
     self.leftSequenceAcquisitionLabel = qt.QLabel("Left side: ")
     self.leftSequenceAcquisitionLabel.setToolTip( "Left side sequence acquisition.")
     self.leftSequenceAcquisitionComboBox = qt.QComboBox()  
-    self.leftSequenceAcquisitionComboBox.connect('currentIndexChanged(QString)',self.onLeftSequenceChanged) 
+    self.leftSequenceAcquisitionComboBox.connect('currentTextChanged(QString)',self.onLeftSequenceChanged) 
     
     self.leftSequenceAcquisitionButton = qt.QPushButton("Start acquisition")
     self.leftSequenceAcquisitionButton.connect('clicked(bool)', self.onStartLeftSideAcquisitionButtonClicked)
@@ -1336,7 +1336,7 @@ class Slicelet(object):
     self.rightSequenceAcquisitionLabel = qt.QLabel("Right side: ")
     self.rightSequenceAcquisitionLabel.setToolTip( "Right side sequence acquisition.")
     self.rightSequenceAcquisitionComboBox = qt.QComboBox() 
-    self.rightSequenceAcquisitionComboBox.connect('currentIndexChanged(QString)',self.onRightSequenceChanged) 
+    self.rightSequenceAcquisitionComboBox.connect('currentTextChanged(QString)',self.onRightSequenceChanged) 
     
     self.rightSequenceAcquisitionButton = qt.QPushButton("Start acquisition") 
     self.rightSequenceAcquisitionButton.connect('clicked(bool)', self.onStartRightSideAcquisitionButtonClicked)
@@ -1969,12 +1969,14 @@ class Slicelet(object):
         self.spineTable.itemClicked(nextItem)
         print("move to the next row")
       soundFile=os.path.join(self.modulePath,"Resources/Sounds/notify.wav")
-      sound=qt.QSound(soundFile)
-      sound.play()    
+      self.sound=qt.QSoundEffect()
+      self.sound.setSource(qt.QUrl.fromLocalFile(soundFile))
+      self.sound.play()    
     else:
       soundFile=os.path.join(self.modulePath,"Resources/Sounds/critico.wav") 
-      sound=qt.QSound(soundFile)
-      sound.play()     
+      self.sound=qt.QSoundEffect()
+      self.sound.setSource(qt.QUrl.fromLocalFile(soundFile))
+      self.sound.play()     
   
 #---------------------------------------------------------------------------------------------------------------
      
